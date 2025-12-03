@@ -7,7 +7,8 @@ import SessionProvider from '@/components/SessionProvider';
 
 export const metadata: Metadata = {
   title: 'ComputerSets - Platforma zestawów komputerowych',
-  description: 'Przeglądaj, oceniaj i udostępniaj zestawy komputerowe',
+  description:
+    'Przeglądaj, oceniaj i udostępniaj zestawy komputerowe',
 };
 
 export default async function RootLayout({

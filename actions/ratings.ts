@@ -7,7 +7,10 @@ import ComputerSet from '@/models/ComputerSet';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 
-export async function addOrUpdateRating(computerSetId: string, rating: number) {
+export async function addOrUpdateRating(
+  computerSetId: string,
+  rating: number
+) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -53,7 +56,11 @@ export async function addOrUpdateRating(computerSetId: string, rating: number) {
     await computerSet.save();
 
     revalidatePath(`/zestawy/${computerSetId}`);
-    return { success: true, averageRating, ratingsCount: ratings.length };
+    return {
+      success: true,
+      averageRating,
+      ratingsCount: ratings.length,
+    };
   } catch (error: any) {
     console.error('Add/Update rating error:', error);
     return { error: 'Wystąpił błąd podczas dodawania oceny' };
@@ -82,7 +89,9 @@ export async function getUserRating(computerSetId: string) {
   }
 }
 
-export async function getRatingsForComputerSet(computerSetId: string) {
+export async function getRatingsForComputerSet(
+  computerSetId: string
+) {
   try {
     await connectDB();
 

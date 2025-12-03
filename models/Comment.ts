@@ -24,7 +24,10 @@ const CommentSchema = new Schema<IComment>(
       type: String,
       required: [true, 'Treść komentarza jest wymagana'],
       trim: true,
-      maxlength: [1000, 'Komentarz nie może być dłuższy niż 1000 znaków'],
+      maxlength: [
+        1000,
+        'Komentarz nie może być dłuższy niż 1000 znaków',
+      ],
     },
   },
   {
@@ -35,6 +38,7 @@ const CommentSchema = new Schema<IComment>(
 CommentSchema.index({ computerSet: 1, createdAt: -1 });
 
 const Comment: Model<IComment> =
-  mongoose.models.Comment || mongoose.model<IComment>('Comment', CommentSchema);
+  mongoose.models.Comment ||
+  mongoose.model<IComment>('Comment', CommentSchema);
 
 export default Comment;

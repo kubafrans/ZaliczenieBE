@@ -48,7 +48,9 @@ export default function ComputerSetCard({
         </div>
 
         <div className="p-4">
-          <h3 className="text-xl font-bold mb-2 text-gray-900 truncate">{title}</h3>
+          <h3 className="text-xl font-bold mb-2 text-gray-900 truncate">
+            {title}
+          </h3>
 
           <div className="space-y-1 text-sm text-gray-600 mb-3">
             <p className="truncate">
@@ -60,18 +62,27 @@ export default function ComputerSetCard({
           </div>
 
           <div className="flex justify-between items-center mb-2">
-            <span className="text-lg font-bold text-blue-600">{totalPrice.toFixed(2)} zł</span>
+            <span className="text-lg font-bold text-blue-600">
+              {totalPrice.toFixed(2)} zł
+            </span>
             <div className="flex items-center gap-1">
               <span className="text-yellow-500">★</span>
               <span className="font-semibold text-gray-900">
-                {averageRating > 0 ? averageRating.toFixed(1) : 'Brak'}
+                {averageRating > 0
+                  ? averageRating.toFixed(1)
+                  : 'Brak'}
               </span>
-              <span className="text-gray-500 text-sm">({ratingsCount})</span>
+              <span className="text-gray-500 text-sm">
+                ({ratingsCount})
+              </span>
             </div>
           </div>
 
           <p className="text-sm text-gray-500">
-            Autor: <span className="font-semibold">{author?.username || 'Nieznany'}</span>
+            Autor:{' '}
+            <span className="font-semibold">
+              {author?.username || 'Nieznany'}
+            </span>
           </p>
         </div>
       </div>

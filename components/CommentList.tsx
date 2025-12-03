@@ -21,9 +21,13 @@ interface CommentListProps {
   initialComments: Comment[];
 }
 
-export default function CommentList({ computerSetId, initialComments }: CommentListProps) {
+export default function CommentList({
+  computerSetId,
+  initialComments,
+}: CommentListProps) {
   const { data: session } = useSession();
-  const [comments, setComments] = useState<Comment[]>(initialComments);
+  const [comments, setComments] =
+    useState<Comment[]>(initialComments);
   const [newComment, setNewComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -63,7 +67,9 @@ export default function CommentList({ computerSetId, initialComments }: CommentL
 
   return (
     <div className="mt-8">
-      <h3 className="text-2xl font-bold mb-4">Komentarze ({comments.length})</h3>
+      <h3 className="text-2xl font-bold mb-4">
+        Komentarze ({comments.length})
+      </h3>
 
       {session && (
         <form onSubmit={handleAddComment} className="mb-6">
@@ -77,7 +83,9 @@ export default function CommentList({ computerSetId, initialComments }: CommentL
             disabled={isSubmitting}
           />
           <div className="flex justify-between items-center mt-2">
-            <span className="text-sm text-gray-500">{newComment.length}/1000</span>
+            <span className="text-sm text-gray-500">
+              {newComment.length}/1000
+            </span>
             <button
               type="submit"
               disabled={isSubmitting || !newComment.trim()}
@@ -91,29 +99,41 @@ export default function CommentList({ computerSetId, initialComments }: CommentL
 
       <div className="space-y-4">
         {comments.length === 0 ? (
-          <p className="text-gray-500 text-center py-8">Brak komentarzy. Bądź pierwszy!</p>
+          <p className="text-gray-500 text-center py-8">
+            Brak komentarzy. Bądź pierwszy!
+          </p>
         ) : (
           comments.map((comment) => (
-            <div key={comment._id} className="bg-gray-50 rounded-lg p-4">
+            <div
+              key={comment._id}
+              className="bg-gray-50 rounded-lg p-4"
+            >
               <div className="flex justify-between items-start mb-2">
                 <div>
                   <p className="font-semibold text-gray-900">
                     {comment.user.firstName} {comment.user.lastName}
                   </p>
-                  <p className="text-sm text-gray-500">@{comment.user.username}</p>
+                  <p className="text-sm text-gray-500">
+                    @{comment.user.username}
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-500">
-                    {new Date(comment.createdAt).toLocaleDateString('pl-PL')}
+                    {new Date(comment.createdAt).toLocaleDateString(
+                      'pl-PL'
+                    )}
                   </span>
-                  {session && (session.user as any).id === comment.user._id && (
-                    <button
-                      onClick={() => handleDeleteComment(comment._id)}
-                      className="text-red-600 hover:text-red-800 text-sm"
-                    >
-                      Usuń
-                    </button>
-                  )}
+                  {session &&
+                    (session.user as any).id === comment.user._id && (
+                      <button
+                        onClick={() =>
+                          handleDeleteComment(comment._id)
+                        }
+                        className="text-red-600 hover:text-red-800 text-sm"
+                      >
+                        Usuń
+                      </button>
+                    )}
                 </div>
               </div>
               <p className="text-gray-700">{comment.content}</p>

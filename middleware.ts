@@ -11,7 +11,10 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Allow access to login and register pages if not authenticated
-  if (pathname.startsWith('/login') || pathname.startsWith('/register')) {
+  if (
+    pathname.startsWith('/login') ||
+    pathname.startsWith('/register')
+  ) {
     if (token) {
       return NextResponse.redirect(new URL('/', request.url));
     }
@@ -20,7 +23,9 @@ export async function middleware(request: NextRequest) {
 
   // Protect routes that require authentication
   const protectedRoutes = ['/profil', '/utworz-zestaw'];
-  const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
+  const isProtectedRoute = protectedRoutes.some((route) =>
+    pathname.startsWith(route)
+  );
 
   if (isProtectedRoute && !token) {
     const url = new URL('/login', request.url);
@@ -32,5 +37,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/profil/:path*', '/utworz-zestaw', '/login', '/register'],
+  matcher: [
+    '/profil/:path*',
+    '/utworz-zestaw',
+    '/login',
+    '/register',
+  ],
 };

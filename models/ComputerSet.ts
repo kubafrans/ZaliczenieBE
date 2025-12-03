@@ -78,7 +78,14 @@ const ComputerSetSchema = new Schema<IComputerSet>(
     category: {
       type: String,
       required: [true, 'Kategoria jest wymagana'],
-      enum: ['Gaming', 'Workstation', 'Office', 'Budget', 'High-End', 'Server'],
+      enum: [
+        'Gaming',
+        'Workstation',
+        'Office',
+        'Budget',
+        'High-End',
+        'Server',
+      ],
       default: 'Gaming',
     },
     totalPrice: {
@@ -118,6 +125,7 @@ ComputerSetSchema.index({ createdAt: -1 });
 ComputerSetSchema.index({ category: 1 });
 
 const ComputerSet: Model<IComputerSet> =
-  mongoose.models.ComputerSet || mongoose.model<IComputerSet>('ComputerSet', ComputerSetSchema);
+  mongoose.models.ComputerSet ||
+  mongoose.model<IComputerSet>('ComputerSet', ComputerSetSchema);
 
 export default ComputerSet;

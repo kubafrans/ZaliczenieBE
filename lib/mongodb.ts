@@ -2,8 +2,14 @@ import mongoose from 'mongoose';
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
-if (!MONGODB_URI && typeof window === 'undefined' && process.env.NODE_ENV !== 'production') {
-  console.warn('Warning: MONGODB_URI is not defined. Database operations will fail.');
+if (
+  !MONGODB_URI &&
+  typeof window === 'undefined' &&
+  process.env.NODE_ENV !== 'production'
+) {
+  console.warn(
+    'Warning: MONGODB_URI is not defined. Database operations will fail.'
+  );
 }
 
 interface MongooseCache {
@@ -15,7 +21,10 @@ declare global {
   var mongoose: MongooseCache | undefined;
 }
 
-let cached: MongooseCache = global.mongoose || { conn: null, promise: null };
+let cached: MongooseCache = global.mongoose || {
+  conn: null,
+  promise: null,
+};
 
 if (!global.mongoose) {
   global.mongoose = cached;
@@ -23,7 +32,9 @@ if (!global.mongoose) {
 
 async function connectDB(): Promise<typeof mongoose> {
   if (!MONGODB_URI) {
-    throw new Error('Please define the MONGODB_URI environment variable');
+    throw new Error(
+      'Please define the MONGODB_URI environment variable'
+    );
   }
 
   if (cached.conn) {
@@ -35,10 +46,12 @@ async function connectDB(): Promise<typeof mongoose> {
       bufferCommands: false,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      console.log('MongoDB connected successfully');
-      return mongoose;
-    });
+    cached.promise = mongoose
+      .connect(MONGODB_URI, opts)
+      .then((mongoose) => {
+        console.log('MongoDB connected successfully');
+        return mongoose;
+      });
   }
 
   try {

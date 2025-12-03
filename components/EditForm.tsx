@@ -33,15 +33,17 @@ export default function EditForm({ computerSet }: EditFormProps) {
   const [error, setError] = useState('');
   const [imagesToDelete, setImagesToDelete] = useState<string[]>([]);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
 
     const formData = new FormData(e.currentTarget);
-    
+
     // Add images to delete to formData
-    imagesToDelete.forEach(img => {
+    imagesToDelete.forEach((img) => {
       formData.append('deleteImages', img);
     });
 
@@ -87,9 +89,15 @@ export default function EditForm({ computerSet }: EditFormProps) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 max-h-[70vh] overflow-y-auto pr-2"
+        >
           <div>
-            <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="title"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Tytuł *
             </label>
             <input
@@ -104,7 +112,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
           </div>
 
           <div>
-            <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="description"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Opis *
             </label>
             <textarea
@@ -120,7 +131,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="processor" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="processor"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Procesor *
               </label>
               <input
@@ -134,7 +148,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="motherboard" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="motherboard"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Płyta główna *
               </label>
               <input
@@ -148,7 +165,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="ram" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="ram"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 RAM *
               </label>
               <input
@@ -162,7 +182,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="gpu" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="gpu"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Karta graficzna *
               </label>
               <input
@@ -176,7 +199,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="storage" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="storage"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Pamięć masowa *
               </label>
               <input
@@ -190,7 +216,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="powerSupply" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="powerSupply"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Zasilacz *
               </label>
               <input
@@ -204,7 +233,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="pcCase" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="pcCase"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Obudowa *
               </label>
               <input
@@ -218,7 +250,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="cooling" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="cooling"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Chłodzenie
               </label>
               <input
@@ -231,7 +266,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </div>
 
             <div>
-              <label htmlFor="totalPrice" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="totalPrice"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Łączna cena (zł) *
               </label>
               <input
@@ -248,7 +286,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
           </div>
 
           <div>
-            <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="category"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Kategoria *
             </label>
             <select
@@ -273,24 +314,31 @@ export default function EditForm({ computerSet }: EditFormProps) {
             </label>
             {computerSet.images.length > 0 ? (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
-                {computerSet.images.filter(img => !imagesToDelete.includes(img)).map((image, index) => (
-                  <div key={index} className="relative">
-                    <Image
-                      src={image}
-                      alt={`Zdjęcie ${index + 1}`}
-                      width={100}
-                      height={100}
-                      className="w-full h-24 object-cover rounded"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setImagesToDelete([...imagesToDelete, image])}
-                      className="absolute top-1 right-1 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-700"
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
+                {computerSet.images
+                  .filter((img) => !imagesToDelete.includes(img))
+                  .map((image, index) => (
+                    <div key={index} className="relative">
+                      <Image
+                        src={image}
+                        alt={`Zdjęcie ${index + 1}`}
+                        width={100}
+                        height={100}
+                        className="w-full h-24 object-cover rounded"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setImagesToDelete([
+                            ...imagesToDelete,
+                            image,
+                          ])
+                        }
+                        className="absolute top-1 right-1 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-700"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
               </div>
             ) : (
               <p className="text-gray-500 text-sm mb-2">Brak zdjęć</p>
@@ -298,7 +346,10 @@ export default function EditForm({ computerSet }: EditFormProps) {
           </div>
 
           <div>
-            <label htmlFor="images" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="images"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Dodaj nowe zdjęcia (opcjonalnie)
             </label>
             <input

@@ -31,10 +31,26 @@ export async function createComputerSet(formData: FormData) {
     const pcCase = formData.get('pcCase') as string;
     const cooling = formData.get('cooling') as string;
     const category = formData.get('category') as string;
-    const totalPrice = parseFloat(formData.get('totalPrice') as string);
+    const totalPrice = parseFloat(
+      formData.get('totalPrice') as string
+    );
 
-    if (!title || !description || !processor || !motherboard || !ram || !gpu || !storage || !powerSupply || !pcCase || !totalPrice || !category) {
-      return { error: 'Wszystkie wymagane pola muszą być wypełnione' };
+    if (
+      !title ||
+      !description ||
+      !processor ||
+      !motherboard ||
+      !ram ||
+      !gpu ||
+      !storage ||
+      !powerSupply ||
+      !pcCase ||
+      !totalPrice ||
+      !category
+    ) {
+      return {
+        error: 'Wszystkie wymagane pola muszą być wypełnione',
+      };
     }
 
     const images: string[] = [];
@@ -45,13 +61,16 @@ export async function createComputerSet(formData: FormData) {
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
 
-        const filename = `${Date.now()}-${file.name.replace(/\s/g, '-')}`;
+        const filename = `${Date.now()}-${file.name.replace(
+          /\s/g,
+          '-'
+        )}`;
         const uploadDir = join(process.cwd(), 'public', 'uploads');
-        
+
         await mkdir(uploadDir, { recursive: true });
         await writeFile(join(uploadDir, filename), buffer);
-        
-        images.push(`/uploads/${filename}`);
+
+        images.push(`/api/uploads/${filename}`);
       }
     }
 
@@ -80,7 +99,10 @@ export async function createComputerSet(formData: FormData) {
   }
 }
 
-export async function updateComputerSet(id: string, formData: FormData) {
+export async function updateComputerSet(
+  id: string,
+  formData: FormData
+) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -111,7 +133,9 @@ export async function updateComputerSet(id: string, formData: FormData) {
     const pcCase = formData.get('pcCase') as string;
     const cooling = formData.get('cooling') as string;
     const category = formData.get('category') as string;
-    const totalPrice = parseFloat(formData.get('totalPrice') as string);
+    const totalPrice = parseFloat(
+      formData.get('totalPrice') as string
+    );
 
     computerSet.title = title;
     computerSet.description = description;
@@ -127,9 +151,13 @@ export async function updateComputerSet(id: string, formData: FormData) {
     computerSet.totalPrice = totalPrice;
 
     // Handle image deletion
-    const imagesToDelete = formData.getAll('deleteImages') as string[];
+    const imagesToDelete = formData.getAll(
+      'deleteImages'
+    ) as string[];
     if (imagesToDelete.length > 0) {
-      computerSet.images = computerSet.images.filter(img => !imagesToDelete.includes(img));
+      computerSet.images = computerSet.images.filter(
+        (img) => !imagesToDelete.includes(img)
+      );
     }
 
     const imageFiles = formData.getAll('images') as File[];
@@ -140,13 +168,16 @@ export async function updateComputerSet(id: string, formData: FormData) {
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
 
-        const filename = `${Date.now()}-${file.name.replace(/\s/g, '-')}`;
+        const filename = `${Date.now()}-${file.name.replace(
+          /\s/g,
+          '-'
+        )}`;
         const uploadDir = join(process.cwd(), 'public', 'uploads');
-        
+
         await mkdir(uploadDir, { recursive: true });
         await writeFile(join(uploadDir, filename), buffer);
-        
-        newImages.push(`/uploads/${filename}`);
+
+        newImages.push(`/api/uploads/${filename}`);
       }
     }
 
@@ -182,7 +213,9 @@ export async function deleteComputerSet(id: string) {
     }
 
     if (computerSet.author.toString() !== (session.user as any).id) {
-      return { error: 'Nie masz uprawnień do usunięcia tego zestawu' };
+      return {
+        error: 'Nie masz uprawnień do usunięcia tego zestawu',
+      };
     }
 
     await ComputerSet.findByIdAndDelete(id);
@@ -195,7 +228,16 @@ export async function deleteComputerSet(id: string) {
   }
 }
 
-export async function getComputerSets(page: number = 1, limit: number = 12, filters?: { category?: string; minPrice?: number; maxPrice?: number; sortBy?: string }) {
+export async function getComputerSets(
+  page: number = 1,
+  limit: number = 12,
+  filters?: {
+    category?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    sortBy?: string;
+  }
+) {
   try {
     await connectDB();
 
@@ -208,11 +250,17 @@ export async function getComputerSets(page: number = 1, limit: number = 12, filt
     }
 
     if (filters?.minPrice !== undefined) {
-      query.totalPrice = { ...query.totalPrice, $gte: filters.minPrice };
+      query.totalPrice = {
+        ...query.totalPrice,
+        $gte: filters.minPrice,
+      };
     }
 
     if (filters?.maxPrice !== undefined) {
-      query.totalPrice = { ...query.totalPrice, $lte: filters.maxPrice };
+      query.totalPrice = {
+        ...query.totalPrice,
+        $lte: filters.maxPrice,
+      };
     }
 
     let sortOptions: any = { createdAt: -1 };
@@ -287,6 +335,8 @@ export async function getUserComputerSets(userId: string) {
     };
   } catch (error: any) {
     console.error('Get user computer sets error:', error);
-    return { error: 'Wystąpił błąd podczas pobierania zestawów użytkownika' };
+    return {
+      error: 'Wystąpił błąd podczas pobierania zestawów użytkownika',
+    };
   }
 }

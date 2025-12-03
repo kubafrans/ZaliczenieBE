@@ -6,7 +6,10 @@ import Comment from '@/models/Comment';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 
-export async function addComment(computerSetId: string, content: string) {
+export async function addComment(
+  computerSetId: string,
+  content: string
+) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -19,7 +22,9 @@ export async function addComment(computerSetId: string, content: string) {
     }
 
     if (content.length > 1000) {
-      return { error: 'Komentarz nie może być dłuższy niż 1000 znaków' };
+      return {
+        error: 'Komentarz nie może być dłuższy niż 1000 znaków',
+      };
     }
 
     await connectDB();
@@ -55,7 +60,9 @@ export async function deleteComment(commentId: string) {
     }
 
     if (comment.user.toString() !== (session.user as any).id) {
-      return { error: 'Nie masz uprawnień do usunięcia tego komentarza' };
+      return {
+        error: 'Nie masz uprawnień do usunięcia tego komentarza',
+      };
     }
 
     await Comment.findByIdAndDelete(commentId);
@@ -68,11 +75,15 @@ export async function deleteComment(commentId: string) {
   }
 }
 
-export async function getCommentsForComputerSet(computerSetId: string) {
+export async function getCommentsForComputerSet(
+  computerSetId: string
+) {
   try {
     await connectDB();
 
-    const comments = await Comment.find({ computerSet: computerSetId })
+    const comments = await Comment.find({
+      computerSet: computerSetId,
+    })
       .populate('user', 'username firstName lastName')
       .sort({ createdAt: -1 })
       .lean();
@@ -87,7 +98,10 @@ export async function getCommentsForComputerSet(computerSetId: string) {
   }
 }
 
-export async function updateComment(commentId: string, content: string) {
+export async function updateComment(
+  commentId: string,
+  content: string
+) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -100,7 +114,9 @@ export async function updateComment(commentId: string, content: string) {
     }
 
     if (content.length > 1000) {
-      return { error: 'Komentarz nie może być dłuższy niż 1000 znaków' };
+      return {
+        error: 'Komentarz nie może być dłuższy niż 1000 znaków',
+      };
     }
 
     await connectDB();
@@ -112,7 +128,9 @@ export async function updateComment(commentId: string, content: string) {
     }
 
     if (comment.user.toString() !== (session.user as any).id) {
-      return { error: 'Nie masz uprawnień do edycji tego komentarza' };
+      return {
+        error: 'Nie masz uprawnień do edycji tego komentarza',
+      };
     }
 
     comment.content = content.trim();

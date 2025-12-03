@@ -10,7 +10,10 @@ export default function Header() {
     <header className="bg-gray-900 text-white shadow-lg">
       <nav className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <Link href="/" className="text-2xl font-bold hover:text-blue-400 transition">
+          <Link
+            href="/"
+            className="text-2xl font-bold hover:text-blue-400 transition"
+          >
             ComputerSets
           </Link>
 
@@ -18,16 +21,25 @@ export default function Header() {
             <Link href="/" className="hover:text-blue-400 transition">
               Strona główna
             </Link>
-            <Link href="/ranking" className="hover:text-blue-400 transition">
+            <Link
+              href="/ranking"
+              className="hover:text-blue-400 transition"
+            >
               Ranking
             </Link>
 
             {session ? (
               <>
-                <Link href="/utworz-zestaw" className="hover:text-blue-400 transition">
+                <Link
+                  href="/utworz-zestaw"
+                  className="hover:text-blue-400 transition"
+                >
                   Dodaj zestaw
                 </Link>
-                <Link href="/profil" className="hover:text-blue-400 transition">
+                <Link
+                  href="/profil"
+                  className="hover:text-blue-400 transition"
+                >
                   Profil
                 </Link>
                 <button

@@ -7,17 +7,19 @@ import { redirect } from 'next/navigation';
 
 export default async function RankingPage() {
   const session = await getServerSession(authOptions);
-  
+
   if (!session) {
     redirect('/login?callbackUrl=/ranking');
   }
-  
+
   const result = await getTopRatedComputerSets(20);
 
   if (!result.success || !result.computerSets) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-red-600">Błąd podczas ładowania rankingu</p>
+        <p className="text-red-600">
+          Błąd podczas ładowania rankingu
+        </p>
       </div>
     );
   }
@@ -25,7 +27,9 @@ export default async function RankingPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-4xl font-bold">Ranking najlepszych zestawów</h1>
+        <h1 className="text-4xl font-bold">
+          Ranking najlepszych zestawów
+        </h1>
         <Link href="/" className="text-blue-600 hover:underline">
           ← Powrót do strony głównej
         </Link>
@@ -33,7 +37,9 @@ export default async function RankingPage() {
 
       {result.computerSets.length === 0 ? (
         <div className="text-center py-16">
-          <p className="text-gray-500 text-xl">Brak ocenionych zestawów</p>
+          <p className="text-gray-500 text-xl">
+            Brak ocenionych zestawów
+          </p>
         </div>
       ) : (
         <div className="space-y-4">

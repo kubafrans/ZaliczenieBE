@@ -9,12 +9,19 @@ interface DeleteButtonProps {
   setTitle: string;
 }
 
-export default function DeleteButton({ setId, setTitle }: DeleteButtonProps) {
+export default function DeleteButton({
+  setId,
+  setTitle,
+}: DeleteButtonProps) {
   const router = useRouter();
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDelete = async () => {
-    if (!confirm(`Czy na pewno chcesz usunąć zestaw "${setTitle}"? Tej operacji nie można cofnąć.`)) {
+    if (
+      !confirm(
+        `Czy na pewno chcesz usunąć zestaw "${setTitle}"? Tej operacji nie można cofnąć.`
+      )
+    ) {
       return;
     }
 

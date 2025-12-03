@@ -9,7 +9,9 @@ export default function CreateComputerSetPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
@@ -27,7 +29,9 @@ export default function CreateComputerSetPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-4xl font-bold mb-8">Dodaj nowy zestaw komputerowy</h1>
+      <h1 className="text-4xl font-bold mb-8">
+        Dodaj nowy zestaw komputerowy
+      </h1>
 
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -35,9 +39,15 @@ export default function CreateComputerSetPage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-lg p-8 space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white rounded-lg shadow-lg p-8 space-y-6"
+      >
         <div>
-          <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="title"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Tytuł *
           </label>
           <input
@@ -51,7 +61,10 @@ export default function CreateComputerSetPage() {
         </div>
 
         <div>
-          <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="description"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Opis *
           </label>
           <textarea
@@ -66,7 +79,10 @@ export default function CreateComputerSetPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="processor" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="processor"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Procesor *
             </label>
             <input
@@ -79,7 +95,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="motherboard" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="motherboard"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Płyta główna *
             </label>
             <input
@@ -92,7 +111,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="ram" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="ram"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               RAM *
             </label>
             <input
@@ -105,7 +127,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="gpu" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="gpu"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Karta graficzna *
             </label>
             <input
@@ -118,7 +143,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="storage" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="storage"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Pamięć masowa *
             </label>
             <input
@@ -131,7 +159,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="powerSupply" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="powerSupply"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Zasilacz *
             </label>
             <input
@@ -144,7 +175,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="pcCase" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="pcCase"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Obudowa *
             </label>
             <input
@@ -157,7 +191,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="cooling" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="cooling"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Chłodzenie
             </label>
             <input
@@ -170,7 +207,10 @@ export default function CreateComputerSetPage() {
           </div>
 
           <div>
-            <label htmlFor="totalPrice" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="totalPrice"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
               Łączna cena (zł) *
             </label>
             <input
@@ -186,7 +226,10 @@ export default function CreateComputerSetPage() {
         </div>
 
         <div>
-          <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="category"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Kategoria *
           </label>
           <select
@@ -206,7 +249,10 @@ export default function CreateComputerSetPage() {
         </div>
 
         <div>
-          <label htmlFor="images" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="images"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Zdjęcia (opcjonalnie, maksymalnie 10MB każde)
           </label>
           <input

@@ -108,6 +108,7 @@ ZaliczenieBE/
 Projekt wykorzystuje MongoDB z następującymi kolekcjami:
 
 #### Users
+
 - `email` - unikalny adres email
 - `password` - zahashowane hasło (bcrypt)
 - `username` - unikalna nazwa użytkownika
@@ -116,6 +117,7 @@ Projekt wykorzystuje MongoDB z następującymi kolekcjami:
 - `createdAt`, `updatedAt` - znaczniki czasowe
 
 #### ComputerSets
+
 - `title` - tytuł zestawu
 - `description` - szczegółowy opis
 - `processor` - procesor
@@ -134,12 +136,14 @@ Projekt wykorzystuje MongoDB z następującymi kolekcjami:
 - `createdAt`, `updatedAt` - znaczniki czasowe
 
 #### Ratings
+
 - `computerSet` - referencja do ComputerSet
 - `user` - referencja do User
 - `rating` - ocena (1-5)
 - Unikalny indeks: kombinacja computerSet + user
 
 #### Comments
+
 - `computerSet` - referencja do ComputerSet
 - `user` - referencja do User
 - `content` - treść komentarza
@@ -160,6 +164,7 @@ Projekt wykorzystuje automatyczne generowanie podstron Next.js:
 ### Middleware
 
 Middleware chroni trasy wymagające autentykacji:
+
 - `/profil` - wymaga zalogowania
 - `/utworz-zestaw` - wymaga zalogowania
 - `/login`, `/register` - przekierowuje zalogowanych użytkowników
@@ -167,6 +172,7 @@ Middleware chroni trasy wymagające autentykacji:
 ### Server Actions
 
 Projekt wykorzystuje Server Actions do:
+
 - Rejestracji użytkowników
 - CRUD operacji na zestawach
 - Dodawania/usuwania ocen
@@ -177,6 +183,7 @@ Projekt wykorzystuje Server Actions do:
 ### Upload Zdjęć
 
 Zdjęcia są przechowywane w katalogu `public/uploads/` i dostępne przez URL `/uploads/[filename]`. Server Action `createComputerSet` obsługuje:
+
 - Walidację rozmiaru pliku (max 10MB)
 - Zapis plików na dysku
 - Przechowywanie ścieżek w bazie danych
@@ -315,7 +322,8 @@ Przejdź do `/ranking` aby zobaczyć najlepiej oceniane zestawy (sortowane wedł
 
 ### Problem: Nie można połączyć się z MongoDB
 
-**Rozwiązanie**: 
+**Rozwiązanie**:
+
 - Sprawdź czy kontener MongoDB działa: `docker ps`
 - Sprawdź logi: `docker logs Zaliczenie_BE`
 - Upewnij się, że port 27017 nie jest zajęty
@@ -323,12 +331,14 @@ Przejdź do `/ranking` aby zobaczyć najlepiej oceniane zestawy (sortowane wedł
 ### Problem: Błąd "Module not found"
 
 **Rozwiązanie**:
+
 - Usuń `node_modules` i zainstaluj ponownie: `rm -rf node_modules && npm install`
 - Sprawdź czy wszystkie zależności są w `package.json`
 
 ### Problem: Zdjęcia nie są wyświetlane
 
 **Rozwiązanie**:
+
 - Sprawdź czy katalog `public/uploads` istnieje i ma odpowiednie uprawnienia
 - Sprawdź konfigurację w `next.config.js` (sekcja `images`)
 - Upewnij się, że ścieżki w bazie danych są poprawne
@@ -336,6 +346,7 @@ Przejdź do `/ranking` aby zobaczyć najlepiej oceniane zestawy (sortowane wedł
 ### Problem: Server Actions nie działają
 
 **Rozwiązanie**:
+
 - Upewnij się, że plik zawiera dyrektywę `'use server'` na początku
 - Sprawdź czy zmienne środowiskowe są poprawnie ustawione
 - Sprawdź logi serwera w terminalu
@@ -376,6 +387,7 @@ Projekt wykorzystuje Tailwind CSS. Wszystkie klasy są dostępne w komponentach.
 ### TypeScript
 
 Projekt jest w pełni typowany. Typy są definiowane w:
+
 - Interfejsach modeli (`models/`)
 - Props komponentów
 - Parametrach funkcji

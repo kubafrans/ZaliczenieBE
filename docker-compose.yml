@@ -6,7 +6,7 @@ services:
     container_name: Zaliczenie_BE
     restart: always
     ports:
-      - "27017:27017"
+      - '27017:27017'
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: adminpassword
@@ -24,7 +24,7 @@ services:
     container_name: nextjs-app
     restart: always
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - NODE_ENV=production
       - MONGODB_URI=mongodb://admin:adminpassword@Zaliczenie_BE:27017/computer_sets_db?authSource=admin

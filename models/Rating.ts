@@ -35,6 +35,7 @@ const RatingSchema = new Schema<IRating>(
 RatingSchema.index({ computerSet: 1, user: 1 }, { unique: true });
 
 const Rating: Model<IRating> =
-  mongoose.models.Rating || mongoose.model<IRating>('Rating', RatingSchema);
+  mongoose.models.Rating ||
+  mongoose.model<IRating>('Rating', RatingSchema);
 
 export default Rating;

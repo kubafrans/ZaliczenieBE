@@ -25,7 +25,7 @@ export default function RatingSystem({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentAverage, setCurrentAverage] = useState(averageRating);
   const [currentCount, setCurrentCount] = useState(ratingsCount);
-  
+
   const isAuthor = session && (session.user as any).id === authorId;
   const canRate = session && !isAuthor;
 
@@ -53,9 +53,13 @@ export default function RatingSystem({
       <h3 className="text-lg font-semibold mb-3">Oceń ten zestaw</h3>
 
       {!session ? (
-        <p className="text-gray-600 mb-3">Zaloguj się, aby ocenić ten zestaw</p>
+        <p className="text-gray-600 mb-3">
+          Zaloguj się, aby ocenić ten zestaw
+        </p>
       ) : isAuthor ? (
-        <p className="text-gray-600 mb-3">Nie możesz ocenić własnego zestawu</p>
+        <p className="text-gray-600 mb-3">
+          Nie możesz ocenić własnego zestawu
+        </p>
       ) : (
         <div className="flex items-center gap-4 mb-3">
           <div className="flex gap-1">
@@ -70,21 +74,30 @@ export default function RatingSystem({
                   star <= (hoveredRating || userRating || 0)
                     ? 'text-yellow-500'
                     : 'text-gray-300'
-                } ${isSubmitting || !canRate ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-110'}`}
+                } ${
+                  isSubmitting || !canRate
+                    ? 'cursor-not-allowed'
+                    : 'cursor-pointer hover:scale-110'
+                }`}
               >
                 ★
               </button>
             ))}
           </div>
           {userRating && (
-            <span className="text-sm text-gray-600">Twoja ocena: {userRating}/5</span>
+            <span className="text-sm text-gray-600">
+              Twoja ocena: {userRating}/5
+            </span>
           )}
         </div>
       )}
 
       <div className="text-sm text-gray-600">
         <p>
-          Średnia ocena: <span className="font-semibold">{currentAverage.toFixed(1)}/5</span>
+          Średnia ocena:{' '}
+          <span className="font-semibold">
+            {currentAverage.toFixed(1)}/5
+          </span>
         </p>
         <p>Liczba ocen: {currentCount}</p>
       </div>

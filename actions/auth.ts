@@ -27,7 +27,10 @@ export async function registerUser(formData: FormData) {
     });
 
     if (existingUser) {
-      return { error: 'Użytkownik z tym adresem email lub nazwą użytkownika już istnieje' };
+      return {
+        error:
+          'Użytkownik z tym adresem email lub nazwą użytkownika już istnieje',
+      };
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);

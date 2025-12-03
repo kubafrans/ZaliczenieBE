@@ -17,7 +17,12 @@ export const RATING = {
 
 export const FILE_UPLOAD = {
   maxSizeMB: 10,
-  allowedImageTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+  allowedImageTypes: [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+  ],
   uploadDir: '/uploads',
 };
 

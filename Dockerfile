@@ -32,7 +32,15 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
+# Create uploads directory BEFORE copying public
+RUN mkdir -p /app/public/uploads
+RUN chown -R nextjs:nodejs /app/public
+
 COPY --from=builder /app/public ./public
+
+# Ensure uploads directory exists and has correct permissions after copy
+RUN mkdir -p /app/public/uploads
+RUN chown -R nextjs:nodejs /app/public/uploads
 
 # Set the correct permission for prerender cache
 RUN mkdir .next

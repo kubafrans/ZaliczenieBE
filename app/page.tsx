@@ -17,19 +17,19 @@ export default function HomePage() {
 
     try {
       const filterParams: any = {};
-      
+
       if (filters.category && filters.category !== 'all') {
         filterParams.category = filters.category;
       }
-      
+
       if (filters.minPrice) {
         filterParams.minPrice = parseFloat(filters.minPrice);
       }
-      
+
       if (filters.maxPrice) {
         filterParams.maxPrice = parseFloat(filters.maxPrice);
       }
-      
+
       if (filters.sortBy) {
         filterParams.sortBy = filters.sortBy;
       }
@@ -84,7 +84,9 @@ export default function HomePage() {
         </div>
       ) : computerSets.length === 0 ? (
         <div className="text-center py-16">
-          <p className="text-gray-500 text-xl mb-4">Brak zestawów spełniających kryteria</p>
+          <p className="text-gray-500 text-xl mb-4">
+            Brak zestawów spełniających kryteria
+          </p>
           <Link
             href="/utworz-zestaw"
             className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition inline-block"
