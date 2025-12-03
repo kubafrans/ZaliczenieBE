@@ -1,8 +1,17 @@
 import { getTopRatedComputerSets } from '@/actions/ranking';
 import ComputerSetCard from '@/components/ComputerSetCard';
 import Link from 'next/link';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/authOptions';
+import { redirect } from 'next/navigation';
 
 export default async function RankingPage() {
+  const session = await getServerSession(authOptions);
+  
+  if (!session) {
+    redirect('/login?callbackUrl=/ranking');
+  }
+  
   const result = await getTopRatedComputerSets(20);
 
   if (!result.success || !result.computerSets) {

@@ -5,7 +5,7 @@ import connectDB from '@/lib/mongodb';
 import Rating from '@/models/Rating';
 import ComputerSet from '@/models/ComputerSet';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/lib/authOptions';
 
 export async function addOrUpdateRating(computerSetId: string, rating: number) {
   try {

@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import connectDB from '@/lib/mongodb';
 import ComputerSet from '@/models/ComputerSet';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/lib/authOptions';
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import mongoose from 'mongoose';

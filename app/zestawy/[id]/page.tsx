@@ -5,13 +5,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import RatingSystem from '@/components/RatingSystem';
 import CommentList from '@/components/CommentList';
-import { notFound } from 'next/navigation';
+import DeleteButton from '@/components/DeleteButton';
+import EditForm from '@/components/EditForm';
+import { notFound, redirect } from 'next/navigation';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/authOptions';
 
 export default async function ComputerSetDetailPage({
   params,
 }: {
   params: { id: string };
 }) {
+  const session = await getServerSession(authOptions);
+  
+  if (!session) {
+    redirect('/login?callbackUrl=/zestawy/' + params.id);
+  }
+  
   const result = await getComputerSetById(params.id);
 
   if (!result.success || !result.computerSet) {
@@ -25,6 +35,8 @@ export default async function ComputerSetDetailPage({
 
   const userRatingResult = await getUserRating(params.id);
   const userRating = userRatingResult.rating;
+  
+  const isAuthor = session && (session.user as any).id === computerSet.author._id;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -33,7 +45,16 @@ export default async function ComputerSetDetailPage({
       </Link>
 
       <div className="bg-white rounded-lg shadow-lg p-8">
-        <h1 className="text-4xl font-bold mb-4">{computerSet.title}</h1>
+        <div className="flex justify-between items-start mb-4">
+          <h1 className="text-4xl font-bold">{computerSet.title}</h1>
+          
+          {isAuthor && (
+            <div className="flex gap-2">
+              <EditForm computerSet={computerSet} />
+              <DeleteButton setId={computerSet._id} setTitle={computerSet.title} />
+            </div>
+          )}
+        </div>
 
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -117,6 +138,7 @@ export default async function ComputerSetDetailPage({
           initialRating={userRating}
           averageRating={computerSet.averageRating}
           ratingsCount={computerSet.ratingsCount}
+          authorId={computerSet.author._id}
         />
 
         <CommentList computerSetId={params.id} initialComments={comments} />

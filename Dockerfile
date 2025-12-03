@@ -7,7 +7,7 @@ WORKDIR /app
 
 # Install dependencies
 COPY package.json package-lock.json* ./
-RUN npm ci
+RUN npm install
 
 # Rebuild the source code only when needed
 FROM base AS builder
@@ -17,6 +17,8 @@ COPY . .
 
 # Disable telemetry during build
 ENV NEXT_TELEMETRY_DISABLED 1
+# Set dummy MONGODB_URI for build time
+ENV MONGODB_URI=mongodb://dummy:dummy@dummy:27017/dummy
 
 RUN npm run build
 
