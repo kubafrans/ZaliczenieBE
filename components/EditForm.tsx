@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { updateComputerSet } from '@/actions/computerSets';
+import Image from 'next/image';
 
 interface ComputerSet {
   _id: string;
@@ -16,6 +17,7 @@ interface ComputerSet {
   powerSupply: string;
   pcCase: string;
   cooling: string;
+  category: string;
   totalPrice: number;
   images: string[];
 }
@@ -29,6 +31,7 @@ export default function EditForm({ computerSet }: EditFormProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [imagesToDelete, setImagesToDelete] = useState<string[]>([]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,12 +39,19 @@ export default function EditForm({ computerSet }: EditFormProps) {
     setIsLoading(true);
 
     const formData = new FormData(e.currentTarget);
+    
+    // Add images to delete to formData
+    imagesToDelete.forEach(img => {
+      formData.append('deleteImages', img);
+    });
+
     const result = await updateComputerSet(computerSet._id, formData);
 
     if (result.error) {
       setError(result.error);
       setIsLoading(false);
     } else if (result.success) {
+      setIsLoading(false);
       setIsEditing(false);
       router.refresh();
     }
@@ -238,6 +248,56 @@ export default function EditForm({ computerSet }: EditFormProps) {
           </div>
 
           <div>
+            <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
+              Kategoria *
+            </label>
+            <select
+              id="category"
+              name="category"
+              required
+              defaultValue={computerSet.category}
+              className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option value="Gaming">Gaming</option>
+              <option value="Workstation">Workstation</option>
+              <option value="Office">Office</option>
+              <option value="Budget">Budget</option>
+              <option value="High-End">High-End</option>
+              <option value="Server">Server</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Obecne zdjęcia
+            </label>
+            {computerSet.images.length > 0 ? (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
+                {computerSet.images.filter(img => !imagesToDelete.includes(img)).map((image, index) => (
+                  <div key={index} className="relative">
+                    <Image
+                      src={image}
+                      alt={`Zdjęcie ${index + 1}`}
+                      width={100}
+                      height={100}
+                      className="w-full h-24 object-cover rounded"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setImagesToDelete([...imagesToDelete, image])}
+                      className="absolute top-1 right-1 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-700"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-gray-500 text-sm mb-2">Brak zdjęć</p>
+            )}
+          </div>
+
+          <div>
             <label htmlFor="images" className="block text-sm font-medium text-gray-700 mb-1">
               Dodaj nowe zdjęcia (opcjonalnie)
             </label>
@@ -249,9 +309,6 @@ export default function EditForm({ computerSet }: EditFormProps) {
               multiple
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
-            <p className="text-sm text-gray-500 mt-1">
-              Nowe zdjęcia zostaną dodane do istniejących
-            </p>
           </div>
 
           <div className="flex gap-4 pt-4">

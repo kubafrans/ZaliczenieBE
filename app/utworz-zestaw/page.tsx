@@ -186,6 +186,26 @@ export default function CreateComputerSetPage() {
         </div>
 
         <div>
+          <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
+            Kategoria *
+          </label>
+          <select
+            id="category"
+            name="category"
+            required
+            defaultValue="Gaming"
+            className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          >
+            <option value="Gaming">Gaming</option>
+            <option value="Workstation">Workstation</option>
+            <option value="Office">Office</option>
+            <option value="Budget">Budget</option>
+            <option value="High-End">High-End</option>
+            <option value="Server">Server</option>
+          </select>
+        </div>
+
+        <div>
           <label htmlFor="images" className="block text-sm font-medium text-gray-700 mb-1">
             Zdjęcia (opcjonalnie, maksymalnie 10MB każde)
           </label>

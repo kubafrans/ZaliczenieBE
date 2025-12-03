@@ -11,6 +11,7 @@ export interface IComputerSet extends Document {
   powerSupply: string;
   pcCase: string;
   cooling: string;
+  category: string;
   totalPrice: number;
   images: string[];
   author: mongoose.Types.ObjectId;
@@ -74,6 +75,12 @@ const ComputerSetSchema = new Schema<IComputerSet>(
       trim: true,
       default: 'Standardowe chłodzenie',
     },
+    category: {
+      type: String,
+      required: [true, 'Kategoria jest wymagana'],
+      enum: ['Gaming', 'Workstation', 'Office', 'Budget', 'High-End', 'Server'],
+      default: 'Gaming',
+    },
     totalPrice: {
       type: Number,
       required: [true, 'Cena jest wymagana'],
@@ -108,6 +115,7 @@ const ComputerSetSchema = new Schema<IComputerSet>(
 ComputerSetSchema.index({ averageRating: -1, ratingsCount: -1 });
 ComputerSetSchema.index({ author: 1 });
 ComputerSetSchema.index({ createdAt: -1 });
+ComputerSetSchema.index({ category: 1 });
 
 const ComputerSet: Model<IComputerSet> =
   mongoose.models.ComputerSet || mongoose.model<IComputerSet>('ComputerSet', ComputerSetSchema);

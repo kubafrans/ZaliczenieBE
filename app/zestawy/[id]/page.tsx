@@ -50,7 +50,22 @@ export default async function ComputerSetDetailPage({
           
           {isAuthor && (
             <div className="flex gap-2">
-              <EditForm computerSet={computerSet} />
+              <EditForm computerSet={{
+                _id: computerSet._id,
+                title: computerSet.title,
+                description: computerSet.description,
+                processor: computerSet.processor,
+                motherboard: computerSet.motherboard,
+                ram: computerSet.ram,
+                gpu: computerSet.gpu,
+                storage: computerSet.storage,
+                powerSupply: computerSet.powerSupply,
+                pcCase: computerSet.pcCase,
+                cooling: computerSet.cooling,
+                category: computerSet.category,
+                totalPrice: computerSet.totalPrice,
+                images: computerSet.images
+              }} />
               <DeleteButton setId={computerSet._id} setTitle={computerSet.title} />
             </div>
           )}
@@ -58,6 +73,11 @@ export default async function ComputerSetDetailPage({
 
         <div className="flex items-center justify-between mb-6">
           <div>
+            <div className="mb-2">
+              <span className="inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">
+                {computerSet.category}
+              </span>
+            </div>
             <p className="text-gray-600">
               Autor:{' '}
               <span className="font-semibold">
