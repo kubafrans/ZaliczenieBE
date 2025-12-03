@@ -12,9 +12,9 @@ interface ComputerSetCardProps {
   averageRating: number;
   ratingsCount: number;
   images: string[];
-  author: {
+  author?: {
     username: string;
-  };
+  } | null;
 }
 
 export default function ComputerSetCard({
@@ -71,7 +71,7 @@ export default function ComputerSetCard({
           </div>
 
           <p className="text-sm text-gray-500">
-            Autor: <span className="font-semibold">{author.username}</span>
+            Autor: <span className="font-semibold">{author?.username || 'Nieznany'}</span>
           </p>
         </div>
       </div>

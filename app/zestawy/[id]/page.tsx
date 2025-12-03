@@ -36,7 +36,7 @@ export default async function ComputerSetDetailPage({
   const userRatingResult = await getUserRating(params.id);
   const userRating = userRatingResult.rating;
   
-  const isAuthor = session && (session.user as any).id === computerSet.author._id;
+  const isAuthor = session && computerSet.author && (session.user as any).id === computerSet.author._id;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -75,15 +75,15 @@ export default async function ComputerSetDetailPage({
           <div>
             <div className="mb-2">
               <span className="inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">
-                {computerSet.category}
+                {computerSet.category || 'Gaming'}
               </span>
             </div>
             <p className="text-gray-600">
               Autor:{' '}
               <span className="font-semibold">
-                {computerSet.author.firstName} {computerSet.author.lastName}
-              </span>{' '}
-              (@{computerSet.author.username})
+                {computerSet.author ? `${computerSet.author.firstName} ${computerSet.author.lastName}` : 'Nieznany'}
+              </span>
+              {computerSet.author && ` (@${computerSet.author.username})`}
             </p>
             <p className="text-sm text-gray-500">
               Dodano: {new Date(computerSet.createdAt).toLocaleDateString('pl-PL')}
@@ -158,7 +158,7 @@ export default async function ComputerSetDetailPage({
           initialRating={userRating}
           averageRating={computerSet.averageRating}
           ratingsCount={computerSet.ratingsCount}
-          authorId={computerSet.author._id}
+          authorId={computerSet.author?._id || ''}
         />
 
         <CommentList computerSetId={params.id} initialComments={comments} />

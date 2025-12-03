@@ -15,20 +15,37 @@ export default function HomePage() {
     setIsLoading(true);
     setError('');
 
-    const filterParams = {
-      category: filters.category,
-      minPrice: filters.minPrice ? parseFloat(filters.minPrice) : undefined,
-      maxPrice: filters.maxPrice ? parseFloat(filters.maxPrice) : undefined,
-      sortBy: filters.sortBy,
-    };
+    try {
+      const filterParams: any = {};
+      
+      if (filters.category && filters.category !== 'all') {
+        filterParams.category = filters.category;
+      }
+      
+      if (filters.minPrice) {
+        filterParams.minPrice = parseFloat(filters.minPrice);
+      }
+      
+      if (filters.maxPrice) {
+        filterParams.maxPrice = parseFloat(filters.maxPrice);
+      }
+      
+      if (filters.sortBy) {
+        filterParams.sortBy = filters.sortBy;
+      }
 
-    const result = await getComputerSets(1, 12, filterParams);
+      const result = await getComputerSets(1, 12, filterParams);
 
-    if (result.error || !result.success || !result.computerSets) {
+      if (result.error || !result.success || !result.computerSets) {
+        setError('Błąd podczas ładowania zestawów');
+        setComputerSets([]);
+      } else {
+        setComputerSets(result.computerSets);
+      }
+    } catch (err) {
+      console.error('Load error:', err);
       setError('Błąd podczas ładowania zestawów');
       setComputerSets([]);
-    } else {
-      setComputerSets(result.computerSets);
     }
 
     setIsLoading(false);
