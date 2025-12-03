@@ -8,8 +8,13 @@ export async function GET(
   { params }: { params: { path: string[] } }
 ) {
   try {
-    const filePath = join(process.cwd(), 'public', 'uploads', ...params.path);
-    
+    const filePath = join(
+      process.cwd(),
+      'public',
+      'uploads',
+      ...params.path
+    );
+
     // Check if file exists
     try {
       await stat(filePath);
@@ -18,11 +23,14 @@ export async function GET(
     }
 
     const fileBuffer = await readFile(filePath);
-    
+
     // Determine content type based on file extension
-    const ext = params.path[params.path.length - 1].split('.').pop()?.toLowerCase();
+    const ext = params.path[params.path.length - 1]
+      .split('.')
+      .pop()
+      ?.toLowerCase();
     let contentType = 'application/octet-stream';
-    
+
     switch (ext) {
       case 'jpg':
       case 'jpeg':

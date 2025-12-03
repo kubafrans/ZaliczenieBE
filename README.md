@@ -8,11 +8,14 @@ ComputerSets to kompleksowa platforma webowa zbudowana w Next.js 14+ z App Route
 
 - **Autentykacja użytkowników**: Rejestracja i logowanie z wykorzystaniem next-auth z credentials provider
 - **CRUD zestawów komputerowych**: Tworzenie, edycja, usuwanie i przeglądanie zestawów
-- **System ocen**: Użytkownicy mogą oceniać zestawy w skali 1-5
+- **Kategorie zestawów**: Gaming, Workstation, Office, Budget, High-End, Server
+- **System ocen**: Użytkownicy mogą oceniać zestawy w skali 1-5 (blokada oceniania własnych zestawów)
 - **System komentarzy**: Możliwość dodawania i usuwania komentarzy
 - **Ranking**: Wyświetlanie najlepiej ocenianych zestawów
-- **Upload zdjęć**: Możliwość dodawania wielu zdjęć do każdego zestawu
+- **Filtrowanie**: Filtrowanie według kategorii, ceny i sortowanie na stronie głównej
+- **Upload zdjęć**: Możliwość dodawania i usuwania wielu zdjęć do każdego zestawu
 - **Profil użytkownika**: Przeglądanie własnych zestawów
+- **Ochrona tras**: Middleware zabezpieczający dostęp do szczegółów i rankingu dla niezalogowanych użytkowników
 
 ## Technologie
 
@@ -40,9 +43,12 @@ ZaliczenieBE/
 │
 ├── app/                        # Next.js App Router
 │   ├── api/
-│   │   └── auth/
-│   │       └── [...nextauth]/
-│   │           └── route.ts   # Konfiguracja NextAuth
+│   │   ├── auth/
+│   │   │   └── [...nextauth]/
+│   │   │       └── route.ts   # Konfiguracja NextAuth
+│   │   └── uploads/
+│   │       └── [...path]/
+│   │           └── route.ts   # API route do serwowania uploadów
 │   ├── login/
 │   │   └── page.tsx           # Strona logowania
 │   ├── register/
@@ -58,18 +64,21 @@ ZaliczenieBE/
 │   │   └── page.tsx           # Formularz tworzenia zestawu
 │   ├── globals.css            # Globalne style
 │   ├── layout.tsx             # Root layout
-│   └── page.tsx               # Strona główna
+│   └── page.tsx               # Strona główna z filtrami
 │
 ├── components/                 # Komponenty React
 │   ├── CommentList.tsx        # Lista komentarzy z formularzem dodawania
 │   ├── ComputerSetCard.tsx    # Karta zestawu komputerowego
+│   ├── DeleteButton.tsx       # Przycisk usuwania zestawu
+│   ├── EditForm.tsx           # Formularz edycji zestawu z zarządzaniem zdjęciami
+│   ├── FilterBar.tsx          # Komponent filtrowania i sortowania
 │   ├── Header.tsx             # Nagłówek z nawigacją
 │   ├── RatingSystem.tsx       # System oceniania
 │   └── SessionProvider.tsx    # Provider sesji NextAuth
 │
 ├── lib/                        # Biblioteki i konfiguracje
 │   ├── mongodb.ts             # Połączenie z MongoDB
-│   └── auth.ts                # Konfiguracja autentykacji
+│   └── authOptions.ts         # Konfiguracja autentykacji
 │
 ├── models/                     # Modele Mongoose
 │   ├── User.ts                # Model użytkownika
@@ -128,6 +137,7 @@ Projekt wykorzystuje MongoDB z następującymi kolekcjami:
 - `powerSupply` - zasilacz
 - `pcCase` - obudowa
 - `cooling` - system chłodzenia
+- `category` - kategoria (Gaming, Workstation, Office, Budget, High-End, Server)
 - `totalPrice` - łączna cena
 - `images` - tablica ścieżek do zdjęć
 - `author` - referencja do User
@@ -153,13 +163,14 @@ Projekt wykorzystuje MongoDB z następującymi kolekcjami:
 
 Projekt wykorzystuje automatyczne generowanie podstron Next.js:
 
-- `/` - strona główna z listą zestawów
+- `/` - strona główna z listą zestawów i filtrami (kategoria, cena, sortowanie)
 - `/login` - logowanie
 - `/register` - rejestracja
-- `/zestawy/[id]` - dynamiczny routing do szczegółów zestawu
-- `/ranking` - ranking najlepszych zestawów
-- `/profil` - profil zalogowanego użytkownika
+- `/zestawy/[id]` - dynamiczny routing do szczegółów zestawu (wymaga logowania)
+- `/ranking` - ranking najlepszych zestawów (wymaga logowania)
+- `/profil` - profil zalogowanego użytkownika (chroniony)
 - `/utworz-zestaw` - formularz tworzenia nowego zestawu (chroniony)
+- `/api/uploads/[...path]` - API route do serwowania uploadowanych plików
 
 ### Middleware
 
@@ -167,6 +178,8 @@ Middleware chroni trasy wymagające autentykacji:
 
 - `/profil` - wymaga zalogowania
 - `/utworz-zestaw` - wymaga zalogowania
+- `/zestawy/[id]` - wymaga zalogowania
+- `/ranking` - wymaga zalogowania
 - `/login`, `/register` - przekierowuje zalogowanych użytkowników
 
 ### Server Actions
@@ -182,11 +195,17 @@ Projekt wykorzystuje Server Actions do:
 
 ### Upload Zdjęć
 
-Zdjęcia są przechowywane w katalogu `public/uploads/` i dostępne przez URL `/uploads/[filename]`. Server Action `createComputerSet` obsługuje:
+Zdjęcia są przechowywane w katalogu `public/uploads/` i serwowane przez dedykowany API route `/api/uploads/[...path]`.
 
-- Walidację rozmiaru pliku (max 10MB)
-- Zapis plików na dysku
+**Funkcjonalności:**
+
+- Walidacja rozmiaru pliku (max 10MB każde)
+- Zapis plików na dysku z unikalną nazwą (timestamp + nazwa pliku)
 - Przechowywanie ścieżek w bazie danych
+- Serwowanie przez API route dla poprawnego działania w trybie standalone
+- Volume Docker dla trwałości danych między przebudowaniami
+- Możliwość usuwania zdjęć przy edycji zestawu
+- Natychmiastowe wyświetlanie po uploadzieu bez konieczności rebuildu
 
 ## Instalacja i Uruchomienie
 
@@ -223,14 +242,16 @@ NEXTAUTH_URL=http://localhost:3000
 
 ### Krok 4: Uruchomienie z Docker Compose (Zalecane)
 
-Docker Compose uruchomi MongoDB i aplikację Next.js:
+Docker Compose uruchomi MongoDB (kontener **Zaliczenie_BE**) i aplikację Next.js:
 
 ```bash
-docker-compose up -d
+docker-compose up -d --build
 ```
 
 Aplikacja będzie dostępna pod adresem: http://localhost:3000
 MongoDB będzie dostępna na porcie: 27017
+
+**Uwaga:** Zdjęcia są przechowywane w woluminie Docker (`./public/uploads` montowany do kontenera), więc pozostaną zachowane między restartami.
 
 ### Krok 5: Uruchomienie Lokalne (Bez Dockera)
 
@@ -272,18 +293,44 @@ Aplikacja będzie dostępna pod adresem: http://localhost:3000
 
 1. Po zalogowaniu kliknij "Dodaj zestaw" lub przejdź do `/utworz-zestaw`
 2. Wypełnij wszystkie wymagane pola
-3. Opcjonalnie dodaj zdjęcia (max 10MB każde)
-4. Kliknij "Dodaj zestaw"
+3. Wybierz kategorię z listy rozwijanej (Gaming, Workstation, Office, Budget, High-End, Server)
+4. Opcjonalnie dodaj zdjęcia (max 10MB każde)
+5. Kliknij "Dodaj zestaw"
+
+### Edycja Zestawu
+
+1. Przejdź do szczegółów swojego zestawu
+2. Kliknij "Edytuj zestaw" (widoczny tylko dla autora)
+3. Zmień dowolne pola
+4. Usuń stare zdjęcia klikając × na miniaturze
+5. Dodaj nowe zdjęcia
+6. Kliknij "Zapisz zmiany"
+
+### Usuwanie Zestawu
+
+1. Przejdź do szczegółów swojego zestawu
+2. Kliknij "Usuń zestaw" (widoczny tylko dla autora)
+3. Potwierdź usunięcie
+
+### Filtrowanie Zestawów
+
+Na stronie głównej dostępne są filtry:
+
+- **Kategoria** - wybierz jedną z 6 kategorii lub "Wszystkie"
+- **Cena min/max** - ustaw zakres cenowy
+- **Sortowanie** - najnowsze, najwyżej oceniane, cena rosnąco/malejąco
+- Kliknij "Wyczyść filtry" aby zresetować
 
 ### Ocenianie i Komentowanie
 
-1. Przejdź do szczegółów zestawu `/zestawy/[id]`
-2. Oceń zestaw klikając na gwiazdki (1-5)
+1. Przejdź do szczegółów zestawu `/zestawy/[id]` (wymaga zalogowania)
+2. Oceń zestaw klikając na gwiazdki (1-5) - nie możesz ocenić własnego zestawu
 3. Dodaj komentarz w formularzu poniżej
+4. Usuń własne komentarze klikając przycisk "Usuń"
 
 ### Ranking
 
-Przejdź do `/ranking` aby zobaczyć najlepiej oceniane zestawy (sortowane według średniej oceny i liczby ocen)
+Przejdź do `/ranking` (wymaga zalogowania) aby zobaczyć najlepiej oceniane zestawy (sortowane według średniej oceny i liczby ocen)
 
 ## API Endpoints
 
@@ -292,6 +339,10 @@ Przejdź do `/ranking` aby zobaczyć najlepiej oceniane zestawy (sortowane wedł
 - `POST /api/auth/signin` - logowanie
 - `POST /api/auth/signout` - wylogowanie
 - `GET /api/auth/session` - pobieranie sesji
+
+### Uploads API
+
+- `GET /api/uploads/[...path]` - serwowanie uploadowanych zdjęć
 
 ### Server Actions (wywoływane przez formularze)
 
@@ -339,9 +390,12 @@ Przejdź do `/ranking` aby zobaczyć najlepiej oceniane zestawy (sortowane wedł
 
 **Rozwiązanie**:
 
-- Sprawdź czy katalog `public/uploads` istnieje i ma odpowiednie uprawnienia
-- Sprawdź konfigurację w `next.config.js` (sekcja `images`)
-- Upewnij się, że ścieżki w bazie danych są poprawne
+- Sprawdź czy katalog `public/uploads` istnieje w kontenerze: `docker exec nextjs-app ls -la /app/public/uploads`
+- Sprawdź uprawnienia: katalog powinien należeć do użytkownika `nextjs` (UID 1001)
+- Sprawdź czy volume jest prawidłowo zamontowany: `docker inspect nextjs-app | grep uploads`
+- Upewnij się, że ścieżki w bazie danych zaczynają się od `/api/uploads/`
+- Sprawdź logi: `docker logs nextjs-app`
+- Zdjęcia są serwowane przez API route `/api/uploads/[...path]`, nie przez statyczne pliki
 
 ### Problem: Server Actions nie działają
 
@@ -365,11 +419,13 @@ docker build -t computersets-app .
 docker-compose down
 ```
 
-### Usunięcie danych MongoDB
+### Usunięcie danych MongoDB (i zdjęć)
 
 ```bash
 docker-compose down -v
 ```
+
+**Uwaga:** Katalog `./public/uploads` na hoście pozostanie - usuń go ręcznie jeśli potrzeba.
 
 ## Rozwój Projektu
 
