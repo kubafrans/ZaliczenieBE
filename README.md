@@ -369,42 +369,6 @@ Przejdź do `/ranking` (wymaga zalogowania) aby zobaczyć najlepiej oceniane zes
 - Walidacja danych wejściowych z użyciem Zod
 - CORS i zabezpieczenia Next.js
 
-## Rozwiązywanie Problemów
-
-### Problem: Nie można połączyć się z MongoDB
-
-**Rozwiązanie**:
-
-- Sprawdź czy kontener MongoDB działa: `docker ps`
-- Sprawdź logi: `docker logs Zaliczenie_BE`
-- Upewnij się, że port 27017 nie jest zajęty
-
-### Problem: Błąd "Module not found"
-
-**Rozwiązanie**:
-
-- Usuń `node_modules` i zainstaluj ponownie: `rm -rf node_modules && npm install`
-- Sprawdź czy wszystkie zależności są w `package.json`
-
-### Problem: Zdjęcia nie są wyświetlane
-
-**Rozwiązanie**:
-
-- Sprawdź czy katalog `public/uploads` istnieje w kontenerze: `docker exec nextjs-app ls -la /app/public/uploads`
-- Sprawdź uprawnienia: katalog powinien należeć do użytkownika `nextjs` (UID 1001)
-- Sprawdź czy volume jest prawidłowo zamontowany: `docker inspect nextjs-app | grep uploads`
-- Upewnij się, że ścieżki w bazie danych zaczynają się od `/api/uploads/`
-- Sprawdź logi: `docker logs nextjs-app`
-- Zdjęcia są serwowane przez API route `/api/uploads/[...path]`, nie przez statyczne pliki
-
-### Problem: Server Actions nie działają
-
-**Rozwiązanie**:
-
-- Upewnij się, że plik zawiera dyrektywę `'use server'` na początku
-- Sprawdź czy zmienne środowiskowe są poprawnie ustawione
-- Sprawdź logi serwera w terminalu
-
 ## Docker
 
 ### Budowanie obrazu lokalnie
@@ -424,38 +388,3 @@ docker-compose down
 ```bash
 docker-compose down -v
 ```
-
-**Uwaga:** Katalog `./public/uploads` na hoście pozostanie - usuń go ręcznie jeśli potrzeba.
-
-## Rozwój Projektu
-
-### Dodanie nowych funkcjonalności
-
-1. Modele - dodaj w `models/`
-2. Server Actions - dodaj w `actions/`
-3. Komponenty - dodaj w `components/`
-4. Strony - dodaj w `app/`
-
-### Stylowanie
-
-Projekt wykorzystuje Tailwind CSS. Wszystkie klasy są dostępne w komponentach. Edytuj `tailwind.config.ts` aby dostosować konfigurację.
-
-### TypeScript
-
-Projekt jest w pełni typowany. Typy są definiowane w:
-
-- Interfejsach modeli (`models/`)
-- Props komponentów
-- Parametrach funkcji
-
-## Licencja
-
-Projekt edukacyjny - do użytku akademickiego.
-
-## Autor
-
-Projekt stworzony jako zaliczenie z BackEnd Development.
-
----
-
-**UWAGA**: Pamiętaj o zmianie `NEXTAUTH_SECRET` przed wdrożeniem na produkcję!
